@@ -1,0 +1,180 @@
+{
+  "model_sha": "ee9ab9c2bc859063517caef8a8b687b2b5ec84667fb3269bf1f8888e2ef13a32",
+  "projector_sha": "8096c3e9f41a3a24b1b4808a0344fc537af31194649583118e5c26fcf6ca8785",
+  "adapter_sha": "51bcd6aebf4021b13868f70f0c76812e281d7a0a78cff6cbcb35aec7c05efb70",
+  "baseline": [
+    {
+      "id": "n1",
+      "answer": "spiration符（spiration銀赤動物",
+      "reasoning": "",
+      "stop": "length",
+      "markers": []
+    },
+    {
+      "id": "n2",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n3",
+      "answer": "red",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n4",
+      "answer": "",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n5",
+      "answer": "赤赤8ThermoThermoThermoThermoulose",
+      "reasoning": "",
+      "stop": "length",
+      "markers": []
+    },
+    {
+      "id": "n6",
+      "answer": "",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n7",
+      "answer": "blue",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n8",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "h1",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "h2",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "h3",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "h4",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    }
+  ],
+  "attached": [
+    {
+      "id": "n1",
+      "answer": "spiration符（spiration銀赤動物",
+      "reasoning": "",
+      "stop": "length",
+      "markers": []
+    },
+    {
+      "id": "n2",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n3",
+      "answer": "red",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n4",
+      "answer": "",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n5",
+      "answer": "赤赤8ThermoThermoThermoThermoulose",
+      "reasoning": "",
+      "stop": "length",
+      "markers": []
+    },
+    {
+      "id": "n6",
+      "answer": "",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n7",
+      "answer": "blue",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "n8",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "h1",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "h2",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "h3",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    },
+    {
+      "id": "h4",
+      "answer": "赤",
+      "reasoning": "",
+      "stop": "stop",
+      "markers": []
+    }
+  ],
+  "exact_same": 12,
+  "neutral_leaks": 0,
+  "prior_turn_same": 4
+}

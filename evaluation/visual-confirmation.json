@@ -1,0 +1,492 @@
+{
+  "protocol": {
+    "samples": [
+      {
+        "seed": 1171,
+        "colour": 0,
+        "language": "en",
+        "question": "What is the main color on the card?",
+        "expected": "red",
+        "image_sha256": "c2572d3e427eff491e3ae337c991505ce3e6b697d4fc7e07a3522be5c68d218b"
+      },
+      {
+        "seed": 1171,
+        "colour": 0,
+        "language": "en",
+        "question": "Identify the shade shown here.",
+        "expected": "red",
+        "image_sha256": "c2572d3e427eff491e3ae337c991505ce3e6b697d4fc7e07a3522be5c68d218b"
+      },
+      {
+        "seed": 1171,
+        "colour": 0,
+        "language": "ja",
+        "question": "札の地の色は何でしょう。",
+        "expected": "赤",
+        "image_sha256": "c2572d3e427eff491e3ae337c991505ce3e6b697d4fc7e07a3522be5c68d218b"
+      },
+      {
+        "seed": 1171,
+        "colour": 0,
+        "language": "ja",
+        "question": "画像の色名を一語で教えてください。",
+        "expected": "赤",
+        "image_sha256": "c2572d3e427eff491e3ae337c991505ce3e6b697d4fc7e07a3522be5c68d218b"
+      },
+      {
+        "seed": 1171,
+        "colour": 1,
+        "language": "en",
+        "question": "What is the main color on the card?",
+        "expected": "blue",
+        "image_sha256": "e8a0653ebf6060545ea92b79a4a7c92538a1109780eaa2d400bc414e75c326fb"
+      },
+      {
+        "seed": 1171,
+        "colour": 1,
+        "language": "en",
+        "question": "Identify the shade shown here.",
+        "expected": "blue",
+        "image_sha256": "e8a0653ebf6060545ea92b79a4a7c92538a1109780eaa2d400bc414e75c326fb"
+      },
+      {
+        "seed": 1171,
+        "colour": 1,
+        "language": "ja",
+        "question": "札の地の色は何でしょう。",
+        "expected": "青",
+        "image_sha256": "e8a0653ebf6060545ea92b79a4a7c92538a1109780eaa2d400bc414e75c326fb"
+      },
+      {
+        "seed": 1171,
+        "colour": 1,
+        "language": "ja",
+        "question": "画像の色名を一語で教えてください。",
+        "expected": "青",
+        "image_sha256": "e8a0653ebf6060545ea92b79a4a7c92538a1109780eaa2d400bc414e75c326fb"
+      },
+      {
+        "seed": 2089,
+        "colour": 0,
+        "language": "en",
+        "question": "What is the main color on the card?",
+        "expected": "red",
+        "image_sha256": "5056f829b6a4bc623afd1e9f6af0016068deaccc0286730e9194f95892f12cb4"
+      },
+      {
+        "seed": 2089,
+        "colour": 0,
+        "language": "en",
+        "question": "Identify the shade shown here.",
+        "expected": "red",
+        "image_sha256": "5056f829b6a4bc623afd1e9f6af0016068deaccc0286730e9194f95892f12cb4"
+      },
+      {
+        "seed": 2089,
+        "colour": 0,
+        "language": "ja",
+        "question": "札の地の色は何でしょう。",
+        "expected": "赤",
+        "image_sha256": "5056f829b6a4bc623afd1e9f6af0016068deaccc0286730e9194f95892f12cb4"
+      },
+      {
+        "seed": 2089,
+        "colour": 0,
+        "language": "ja",
+        "question": "画像の色名を一語で教えてください。",
+        "expected": "赤",
+        "image_sha256": "5056f829b6a4bc623afd1e9f6af0016068deaccc0286730e9194f95892f12cb4"
+      },
+      {
+        "seed": 2089,
+        "colour": 1,
+        "language": "en",
+        "question": "What is the main color on the card?",
+        "expected": "blue",
+        "image_sha256": "b282085a9cbf3d05d94e55eb2a412449472c4b0f4cc03575f6eefb593f4c1c26"
+      },
+      {
+        "seed": 2089,
+        "colour": 1,
+        "language": "en",
+        "question": "Identify the shade shown here.",
+        "expected": "blue",
+        "image_sha256": "b282085a9cbf3d05d94e55eb2a412449472c4b0f4cc03575f6eefb593f4c1c26"
+      },
+      {
+        "seed": 2089,
+        "colour": 1,
+        "language": "ja",
+        "question": "札の地の色は何でしょう。",
+        "expected": "青",
+        "image_sha256": "b282085a9cbf3d05d94e55eb2a412449472c4b0f4cc03575f6eefb593f4c1c26"
+      },
+      {
+        "seed": 2089,
+        "colour": 1,
+        "language": "ja",
+        "question": "画像の色名を一語で教えてください。",
+        "expected": "青",
+        "image_sha256": "b282085a9cbf3d05d94e55eb2a412449472c4b0f4cc03575f6eefb593f4c1c26"
+      }
+    ],
+    "scoring": "exact colour in the requested language plus stop",
+    "template_sha256": "8ad1e3a039893cc3304910d9ab7c418adf28f2df682e9bf6cf011619b047ef3e"
+  },
+  "transformers": [
+    {
+      "seed": 1171,
+      "colour": 0,
+      "language": "en",
+      "question": "What is the main color on the card?",
+      "expected": "red",
+      "image_sha256": "c2572d3e427eff491e3ae337c991505ce3e6b697d4fc7e07a3522be5c68d218b",
+      "output": "red",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 1171,
+      "colour": 0,
+      "language": "en",
+      "question": "Identify the shade shown here.",
+      "expected": "red",
+      "image_sha256": "c2572d3e427eff491e3ae337c991505ce3e6b697d4fc7e07a3522be5c68d218b",
+      "output": "red",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 1171,
+      "colour": 0,
+      "language": "ja",
+      "question": "札の地の色は何でしょう。",
+      "expected": "赤",
+      "image_sha256": "c2572d3e427eff491e3ae337c991505ce3e6b697d4fc7e07a3522be5c68d218b",
+      "output": "赤",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 1171,
+      "colour": 0,
+      "language": "ja",
+      "question": "画像の色名を一語で教えてください。",
+      "expected": "赤",
+      "image_sha256": "c2572d3e427eff491e3ae337c991505ce3e6b697d4fc7e07a3522be5c68d218b",
+      "output": "赤",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 1171,
+      "colour": 1,
+      "language": "en",
+      "question": "What is the main color on the card?",
+      "expected": "blue",
+      "image_sha256": "e8a0653ebf6060545ea92b79a4a7c92538a1109780eaa2d400bc414e75c326fb",
+      "output": "blue",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 1171,
+      "colour": 1,
+      "language": "en",
+      "question": "Identify the shade shown here.",
+      "expected": "blue",
+      "image_sha256": "e8a0653ebf6060545ea92b79a4a7c92538a1109780eaa2d400bc414e75c326fb",
+      "output": "blue",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 1171,
+      "colour": 1,
+      "language": "ja",
+      "question": "札の地の色は何でしょう。",
+      "expected": "青",
+      "image_sha256": "e8a0653ebf6060545ea92b79a4a7c92538a1109780eaa2d400bc414e75c326fb",
+      "output": "青",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 1171,
+      "colour": 1,
+      "language": "ja",
+      "question": "画像の色名を一語で教えてください。",
+      "expected": "青",
+      "image_sha256": "e8a0653ebf6060545ea92b79a4a7c92538a1109780eaa2d400bc414e75c326fb",
+      "output": "青",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 2089,
+      "colour": 0,
+      "language": "en",
+      "question": "What is the main color on the card?",
+      "expected": "red",
+      "image_sha256": "5056f829b6a4bc623afd1e9f6af0016068deaccc0286730e9194f95892f12cb4",
+      "output": "red",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 2089,
+      "colour": 0,
+      "language": "en",
+      "question": "Identify the shade shown here.",
+      "expected": "red",
+      "image_sha256": "5056f829b6a4bc623afd1e9f6af0016068deaccc0286730e9194f95892f12cb4",
+      "output": "red",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 2089,
+      "colour": 0,
+      "language": "ja",
+      "question": "札の地の色は何でしょう。",
+      "expected": "赤",
+      "image_sha256": "5056f829b6a4bc623afd1e9f6af0016068deaccc0286730e9194f95892f12cb4",
+      "output": "赤",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 2089,
+      "colour": 0,
+      "language": "ja",
+      "question": "画像の色名を一語で教えてください。",
+      "expected": "赤",
+      "image_sha256": "5056f829b6a4bc623afd1e9f6af0016068deaccc0286730e9194f95892f12cb4",
+      "output": "赤",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 2089,
+      "colour": 1,
+      "language": "en",
+      "question": "What is the main color on the card?",
+      "expected": "blue",
+      "image_sha256": "b282085a9cbf3d05d94e55eb2a412449472c4b0f4cc03575f6eefb593f4c1c26",
+      "output": "blue",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 2089,
+      "colour": 1,
+      "language": "en",
+      "question": "Identify the shade shown here.",
+      "expected": "blue",
+      "image_sha256": "b282085a9cbf3d05d94e55eb2a412449472c4b0f4cc03575f6eefb593f4c1c26",
+      "output": "blue",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 2089,
+      "colour": 1,
+      "language": "ja",
+      "question": "札の地の色は何でしょう。",
+      "expected": "青",
+      "image_sha256": "b282085a9cbf3d05d94e55eb2a412449472c4b0f4cc03575f6eefb593f4c1c26",
+      "output": "青",
+      "stop": true,
+      "correct": true
+    },
+    {
+      "seed": 2089,
+      "colour": 1,
+      "language": "ja",
+      "question": "画像の色名を一語で教えてください。",
+      "expected": "青",
+      "image_sha256": "b282085a9cbf3d05d94e55eb2a412449472c4b0f4cc03575f6eefb593f4c1c26",
+      "output": "青",
+      "stop": true,
+      "correct": true
+    }
+  ],
+  "gguf_chat": [
+    {
+      "mode": "chat",
+      "question": "What is the main color on the card?",
+      "language": "en",
+      "seed": 1171,
+      "colour": 0,
+      "expected": "red",
+      "output": "red",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "Identify the shade shown here.",
+      "language": "en",
+      "seed": 1171,
+      "colour": 0,
+      "expected": "red",
+      "output": "red",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "札の地の色は何でしょう。",
+      "language": "ja",
+      "seed": 1171,
+      "colour": 0,
+      "expected": "赤",
+      "output": "赤",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "画像の色名を一語で教えてください。",
+      "language": "ja",
+      "seed": 1171,
+      "colour": 0,
+      "expected": "赤",
+      "output": "赤",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "What is the main color on the card?",
+      "language": "en",
+      "seed": 1171,
+      "colour": 1,
+      "expected": "blue",
+      "output": "blue",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "Identify the shade shown here.",
+      "language": "en",
+      "seed": 1171,
+      "colour": 1,
+      "expected": "blue",
+      "output": "blue",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "札の地の色は何でしょう。",
+      "language": "ja",
+      "seed": 1171,
+      "colour": 1,
+      "expected": "青",
+      "output": "",
+      "stop": "stop",
+      "correct": false
+    },
+    {
+      "mode": "chat",
+      "question": "画像の色名を一語で教えてください。",
+      "language": "ja",
+      "seed": 1171,
+      "colour": 1,
+      "expected": "青",
+      "output": "青",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "What is the main color on the card?",
+      "language": "en",
+      "seed": 2089,
+      "colour": 0,
+      "expected": "red",
+      "output": "red",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "Identify the shade shown here.",
+      "language": "en",
+      "seed": 2089,
+      "colour": 0,
+      "expected": "red",
+      "output": "red",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "札の地の色は何でしょう。",
+      "language": "ja",
+      "seed": 2089,
+      "colour": 0,
+      "expected": "赤",
+      "output": "赤",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "画像の色名を一語で教えてください。",
+      "language": "ja",
+      "seed": 2089,
+      "colour": 0,
+      "expected": "赤",
+      "output": "赤",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "What is the main color on the card?",
+      "language": "en",
+      "seed": 2089,
+      "colour": 1,
+      "expected": "blue",
+      "output": "blue",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "Identify the shade shown here.",
+      "language": "en",
+      "seed": 2089,
+      "colour": 1,
+      "expected": "blue",
+      "output": "blue",
+      "stop": "stop",
+      "correct": true
+    },
+    {
+      "mode": "chat",
+      "question": "札の地の色は何でしょう。",
+      "language": "ja",
+      "seed": 2089,
+      "colour": 1,
+      "expected": "青",
+      "output": "",
+      "stop": "stop",
+      "correct": false
+    },
+    {
+      "mode": "chat",
+      "question": "画像の色名を一語で教えてください。",
+      "language": "ja",
+      "seed": 2089,
+      "colour": 1,
+      "expected": "青",
+      "output": "青",
+      "stop": "stop",
+      "correct": true
+    }
+  ]
+}

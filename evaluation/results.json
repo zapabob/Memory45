@@ -1,0 +1,125 @@
+{
+  "native": {
+    "before": 0,
+    "after": 16,
+    "total": 16,
+    "switch_pairs": 8,
+    "both_exact": 8,
+    "changed": 8
+  },
+  "memory": {
+    "initial": {
+      "revision": "73aafd69ef157239953bc27edd46000c9a7704a903d3d6977e713dcf6a4fcd9a",
+      "metrics": {
+        "cue": [
+          8,
+          8
+        ],
+        "fitted-image": [
+          4,
+          4
+        ],
+        "paraphrase": [
+          4,
+          8
+        ],
+        "unrelated": [
+          12,
+          12
+        ]
+      }
+    },
+    "corrected": {
+      "revision": "6801038a7443ac01b3b13efa3058aef4b9fef0fb516ca40fa950601952263dea",
+      "metrics": {
+        "cue": [
+          8,
+          8
+        ],
+        "fitted-image": [
+          4,
+          4
+        ],
+        "paraphrase": [
+          4,
+          8
+        ],
+        "unrelated": [
+          12,
+          12
+        ]
+      }
+    },
+    "deleted": {
+      "revision": "6988f3c3e19976697591bd7e2885860743e054ea8bbf8067c2713c64246f6fe7",
+      "metrics": {
+        "cue": [
+          8,
+          8
+        ],
+        "fitted-image": [
+          4,
+          4
+        ],
+        "paraphrase": [
+          5,
+          8
+        ],
+        "unrelated": [
+          12,
+          12
+        ]
+      }
+    },
+    "sleep": {
+      "revision": "2b4fd337345836aaebcee6f231f827eaf9d9b28404921095942fe18f052ba64e",
+      "metrics": {
+        "cue": [
+          8,
+          8
+        ],
+        "fitted-image": [
+          4,
+          4
+        ],
+        "paraphrase": [
+          6,
+          8
+        ],
+        "unrelated": [
+          12,
+          12
+        ]
+      }
+    }
+  },
+  "target": {
+    "Pythia-70M": {
+      "bare-chat": 0,
+      "memory-chat": 0,
+      "items": 8
+    },
+    "Qwen3.5-2B": {
+      "bare-chat": 3,
+      "memory-chat": 7,
+      "items": 8
+    },
+    "Inkling-2-Mini": {
+      "bare-chat": 0,
+      "memory-chat": 1,
+      "items": 8
+    }
+  },
+  "weights_sha256": "350474c36d232f3b8c5530aa1cf0e1d292ac1e3c30f2166528fdb12f1611bbf3",
+  "full_mini_stop_reasons": {
+    "bare-chat": {
+      "TimeoutError": 1,
+      "length": 5,
+      "stop": 2
+    },
+    "memory-chat": {
+      "length": 4,
+      "stop": 4
+    }
+  }
+}

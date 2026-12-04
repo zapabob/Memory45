@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memory45"
+version = "0.1.0"
+description = "Local bilingual persona memory with a compact Inkling-loop vision-language model"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+dynamic = ["dependencies"]
+
+[project.scripts]
+memory45 = "memory45_vlt:main"
+
+[tool.setuptools]
+package-dir = {"" = "runtime"}
+py-modules = ["memory45_vlt", "memory45_native_vlt", "memory45_loop", "memory45_vlt_hakua", "memory45_defaults", "train_memory45_native_vlt"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

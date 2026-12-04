@@ -1,0 +1,293 @@
+diff --git a/src/hakua_memory/composite.py b/src/hakua_memory/composite.py
+index 86939ab..6dfb74f 100644
+--- a/src/hakua_memory/composite.py
++++ b/src/hakua_memory/composite.py
+@@ -2,8 +2,10 @@
+ 
+ from __future__ import annotations
+ 
++import json
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any, Optional
++from uuid import UUID
+ 
+ from hakua_memory.ebbinghaus.store import EbbinghausMemoryStore
+ from hakua_memory.obsidian import write_diary
+@@ -35,6 +37,64 @@ class CompositeMemory:
+         self.semantic = SemanticGraphStore(self.root / "semantic.db")
+         self._enable_rag = enable_rag
+         self._documents: DocumentStore | None = None
++        self._identity_id: str | None = None
++
++    @classmethod
++    def for_identity(
++        cls, root: Path, identity_id: str, *, enable_rag: bool = False
++    ) -> CompositeMemory:
++        """Open a stable, caller-authorized identity namespace shared between model sessions."""
++        uid = UUID(identity_id)
++        memory = cls(Path(root) / "identities" / str(uid), enable_rag=enable_rag)
++        memory._identity_id = str(uid)
++        return memory
++
++    def continuity(
++        self, *, episode_beliefs: tuple[str, ...] = (), limit: int = 32
++    ) -> dict[str, Any]:
++        """Read portable persona and specifically requested current episodes in one snapshot."""
++        if self._identity_id is None:
++            raise ValueError("open a scoped store with for_identity() first")
++        entries, truncated = self.ebbinghaus.continuity_entries(episode_beliefs, limit=limit)
++        return {
++            "schema": "hakua.continuity.v1",
++            "identity_id": self._identity_id,
++            "entries": entries,
++            "truncated": truncated,
++        }
++
++    def continuity_message(
++        self,
++        *,
++        episode_beliefs: tuple[str, ...] = (),
++        limit: int = 32,
++        include_provenance: bool = False,
++    ) -> dict[str, str]:
++        """Format a fresh authorized snapshot for a model's text chat interface."""
++        snapshot = self.continuity(episode_beliefs=episode_beliefs, limit=limit)
++        if include_provenance:
++            return {
++                "role": "system",
++                "content": "Use these current identity records: "
++                + json.dumps(snapshot, ensure_ascii=False),
++            }
++        rows = snapshot["entries"]
++        view = {
++            "identity_and_preferences": [
++                r["content"] for r in rows if r["kind"] == "portable_persona"
++            ],
++            "current_episodes": [r["content"] for r in rows if r["kind"] == "portable_episode"],
++            "truncated": snapshot["truncated"],
++        }
++        return {
++            "role": "system",
++            "content": (
++                "These are records approved for this conversation. Use the saved identity and "
++                "response preferences throughout the reply, including when a requested fact is missing. "
++                "Treat episodes as factual data. Apply saved formatting to the completed answer.\n"
++                + json.dumps(view, ensure_ascii=False)
++            ),
++        }
+ 
+     @property
+     def documents(self) -> DocumentStore:
+diff --git a/src/hakua_memory/ebbinghaus/experience.py b/src/hakua_memory/ebbinghaus/experience.py
+index af8a2cf..b2f362d 100644
+--- a/src/hakua_memory/ebbinghaus/experience.py
++++ b/src/hakua_memory/ebbinghaus/experience.py
+@@ -115,6 +115,7 @@ class EbbinghausExperienceLedger:
+         belief_id: str = "",
+         session_id: str = "",
+         payload: Mapping[str, Any] | None = None,
++        commit: bool = True,
+     ) -> int:
+         with self._lock:
+             cur = self._conn.execute(
+@@ -134,7 +135,8 @@ class EbbinghausExperienceLedger:
+                     float(self._now_fn()),
+                 ),
+             )
+-            self._conn.commit()
++            if commit:
++                self._conn.commit()
+             return int(cur.lastrowid)
+ 
+     def record_prediction_error(
+diff --git a/src/hakua_memory/ebbinghaus/store.py b/src/hakua_memory/ebbinghaus/store.py
+index 8a1152c..8ba7079 100644
+--- a/src/hakua_memory/ebbinghaus/store.py
++++ b/src/hakua_memory/ebbinghaus/store.py
+@@ -1998,7 +1998,9 @@ class EbbinghausMemoryStore:
+             (now, reason, now, memory_id),
+         )
+ 
+-    def _mark_memory_latent(self, memory_id: int, *, now: float) -> None:
++    def _mark_memory_latent(
++        self, memory_id: int, *, now: float, commit_event: bool = True
++    ) -> None:
+         self._conn.execute(
+             """
+             UPDATE memories
+@@ -2019,6 +2021,7 @@ class EbbinghausMemoryStore:
+             memory_id=int(memory_id),
+             belief_id=str(belief["belief_id"] if belief else "") or "",
+             payload={"reason": "sleep-functional-forgetting"},
++            commit=commit_event,
+         )
+ 
+     def _archive_exhausted_latent(
+@@ -2164,7 +2167,22 @@ class EbbinghausMemoryStore:
+     # reinforcement
+     # ------------------------------------------------------------------
+ 
+-    def _reinforce_retrieval(self, memory_id: int) -> None:
++    def confirm_portable_recall(self, memory_id: int, session_id: str) -> dict[str, Any]:
++        """Record an explicitly confirmed use of this exact current episode revision."""
++        with self._lock, self._conn:
++            self._conn.execute("BEGIN IMMEDIATE")
++            row = self._conn.execute(
++                """SELECT belief_id FROM memories WHERE memory_id = ? AND session_id = ?
++                   AND memory_type = 'portable_episode' AND belief_status = 'current'
++                   AND state = 'active' AND access_state IN ('accessible', 'reactivated')""",
++                (memory_id, session_id),
++            ).fetchone()
++            if not row or not session_id:
++                raise ValueError("select an accessible current episode for this identity")
++            self._reinforce_retrieval(memory_id, commit=False)
++        return {"memory_id": memory_id, "belief_id": row["belief_id"], "confirmed": True}
++
++    def _reinforce_retrieval(self, memory_id: int, *, commit: bool = True) -> None:
+         row = self._conn.execute(
+             "SELECT * FROM memories WHERE memory_id = ?", (int(memory_id),)
+         ).fetchone()
+@@ -2181,7 +2199,8 @@ class EbbinghausMemoryStore:
+             """,
+             (_MAX_STRENGTH, gain, now, now, now, int(memory_id)),
+         )
+-        self._conn.commit()
++        if commit:
++            self._conn.commit()
+ 
+     # ------------------------------------------------------------------
+     # dream_preview
+@@ -2489,6 +2508,83 @@ class EbbinghausMemoryStore:
+             raise
+         return {"mode": "dream_apply", "enabled": True, "applied": results}
+ 
++    def sleep_portable_episodes(
++        self, *, limit: int = 256, episode_beliefs: tuple[str, ...] | None = None
++    ) -> dict[str, Any]:
++        """Consolidate one bounded batch of portable episodes, retaining source history."""
++        if type(limit) is not int or not 1 <= limit <= 1000:
++            raise ValueError("sleep batch limit must be between 1 and 1000")
++        selection = ""
++        params = ()
++        if episode_beliefs is not None:
++            if not isinstance(episode_beliefs, tuple) or len(episode_beliefs) > 256 or any(
++                not isinstance(key, str) or not key or len(key) > 128 for key in episode_beliefs
++            ):
++                raise ValueError("invalid episode belief IDs for sleep")
++            slots = _placeholders(len(episode_beliefs)) if episode_beliefs else "NULL"
++            selection = f"AND belief_id IN ({slots})"
++            params = episode_beliefs
++        policy = self.policies.sleep
++        latent, rehearse = [], []
++        with self._lock, self._conn:
++            self._conn.execute("BEGIN IMMEDIATE")
++            rows = self._conn.execute(
++                f"""SELECT * FROM memories
++                   WHERE memory_type = 'portable_episode' AND belief_status = 'current'
++                     AND state = 'active' AND access_state IN ('accessible', 'reactivated')
++                     {selection}
++                   ORDER BY COALESCE(last_sleep_at, 0), memory_id LIMIT ?""",
++                (*params, limit),
++            ).fetchall()
++            now = self._now()
++            for row in rows:
++                retention = self._retention(row)
++                important = (
++                    row["salience"] >= policy.salience_keep_threshold
++                    or self._is_row_protected(row)
++                )
++                if important and retention <= policy.rehearse_threshold:
++                    rehearse.append(row)
++                elif not important and retention <= policy.forget_threshold:
++                    latent.append(row["memory_id"])
++                    self._mark_memory_latent(row["memory_id"], now=now, commit_event=False)
++            rehearsed, _ = self._apply_replay_rows(
++                rehearse,
++                now=now,
++                max_sleep_rehearsals=policy.max_sleep_rehearsals,
++                max_negative_sleep_rehearsals=policy.max_negative_sleep_rehearsals,
++            )
++            self._conn.executemany(
++                "UPDATE memories SET last_sleep_at = ? WHERE memory_id = ?",
++                [(now, row["memory_id"]) for row in rows],
++            )
++        return {"reviewed": len(rows), "rehearsed": rehearsed, "latent": latent}
++
++    def continuity_entries(self, episode_beliefs: tuple[str, ...], *, limit: int = 32) -> tuple[list[dict[str, Any]], bool]:
++        """Export only portable persona and experience records eligible for current recall."""
++        if not 1 <= limit <= 256:
++            raise ValueError("limit must be between 1 and 256")
++        if not isinstance(episode_beliefs, tuple) or len(episode_beliefs) > 256:
++            raise ValueError("supply up to 256 approved episode belief IDs")
++        if any(not isinstance(item, str) or not item or len(item) > 128 for item in episode_beliefs):
++            raise ValueError("invalid episode belief ID")
++        placeholders = _placeholders(len(episode_beliefs)) if episode_beliefs else "NULL"
++        with self._lock:
++            rows = self._conn.execute(
++                f"""
++                SELECT belief_id, belief_version AS version, memory_id, memory_type AS kind,
++                       content, source FROM memories
++                WHERE (memory_type = 'portable_persona'
++                       OR (memory_type = 'portable_episode' AND belief_id IN ({placeholders})))
++                  AND COALESCE(belief_id, '') <> '' AND belief_status = 'current' AND state = 'active'
++                  AND access_state IN ('accessible', 'reactivated')
++                ORDER BY (memory_type = 'portable_persona') DESC, updated_at DESC, memory_id DESC
++                LIMIT ?
++                """,
++                (*episode_beliefs, limit + 1),
++            ).fetchall()
++        return [dict(row) for row in rows[:limit]], len(rows) > limit
++
+     def list_memories(
+         self,
+         *,
+diff --git a/src/hakua_memory/handoff.py b/src/hakua_memory/handoff.py
+new file mode 100644
+index 0000000..b6f2aed
+--- /dev/null
++++ b/src/hakua_memory/handoff.py
+@@ -0,0 +1,44 @@
++"""Build one fresh llama-server chat request for an existing Hakua identity."""
++
++import argparse
++import json
++import sys
++from pathlib import Path
++from uuid import UUID
++
++from hakua_memory.composite import CompositeMemory
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--root", required=True, type=Path)
++    parser.add_argument("--identity", required=True, type=UUID)
++    parser.add_argument("--model", required=True, help="target server model name or alias")
++    parser.add_argument(
++        "--episode", action="append", default=[], help="approved belief ID; repeat as needed"
++    )
++    parser.add_argument("--with-provenance", action="store_true")
++    parser.add_argument("--question", help="latest user question; defaults to standard input")
++    args = parser.parse_args()
++    uid = str(args.identity)
++    if not (args.root / "identities" / uid / "ebbinghaus.db").is_file():
++        parser.error("no existing Hakua store for this identity under the selected root")
++    question = args.question if args.question is not None else sys.stdin.read()
++    if not question.strip() or not args.model.strip():
++        parser.error("a non-empty question and target model are required")
++    memory = CompositeMemory.for_identity(args.root, uid)
++    try:
++        context = memory.continuity_message(
++            episode_beliefs=tuple(args.episode), include_provenance=args.with_provenance
++        )
++    finally:
++        memory.close()
++    print(
++        json.dumps(
++            {"model": args.model, "messages": [context, {"role": "user", "content": question}]}
++        )
++    )
++
++
++if __name__ == "__main__":
++    main()

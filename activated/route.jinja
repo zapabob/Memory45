@@ -1,0 +1,44 @@
+{%- set mem = namespace(q='', texts=0, images=0, ok=true, media='', active=false) -%}
+{%- if messages and messages[-1].role == 'user' and not tools -%}
+  {%- set body = messages[-1].content -%}
+  {%- if body is string -%}
+    {%- set mem.q = body -%}{%- set mem.texts = 1 -%}
+    {%- if body.startswith('<__media_') and body[41:44] == '__>' and '<__media_' not in body[44:] -%}
+      {%- set mem.media = body[:44] -%}{%- set mem.images = 1 -%}{%- set mem.q = body[44:] -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- for p in body -%}
+      {%- if p is string -%}
+        {%- set mem.q = p -%}{%- set mem.texts = mem.texts+1 -%}
+      {%- elif p.type in ['text','input_text'] -%}
+        {%- set mem.q = p.text -%}{%- set mem.texts = mem.texts+1 -%}
+      {%- elif p.type == 'media_marker' -%}
+        {%- set mem.media = p.text -%}{%- set mem.images = mem.images+1 -%}
+      {%- elif p.type in ['image','input_image','image_url'] -%}
+        {%- set mem.media = '<|unused_200054|>' -%}{%- set mem.images = mem.images+1 -%}
+      {%- else -%}{%- set mem.ok = false -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if mem.ok and mem.texts == 1 and mem.images <= 1 and '<|' not in mem.q -%}
+    {%- set q = mem.q | trim -%}
+    {%- if q.startswith('/recall ') -%}
+      {%- set mem.q = q[8:] | trim -%}{%- set mem.active = mem.q | length > 0 -%}
+    {%- elif q.startswith('想起：') -%}
+      {%- set mem.q = q[3:] | trim -%}{%- set mem.active = mem.q | length > 0 -%}
+    {%- elif (mem.images == 0 and q in ['What is your name?','あなたの名前は？','What is the temporary label?','仮のラベルは？']) or
+             (mem.images == 1 and q in ['Where do we meet for this badge?','この札の集合場所は？']) -%}
+      {%- set mem.q = q -%}{%- set mem.active = true -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- set stock_render -%}
+__COMPACT__
+{%- endset -%}
+{%- set clean = stock_render | replace('<|unused_200053|>','＜|unused_200053|>') -%}
+{%- if mem.active -%}
+  {%- if messages | length == 1 -%}{{- mem.media -}}{%- else -%}{{- clean -}}{%- endif -%}
+  {{- '<|content_text|><|unused_200053|>' ~ mem.q -}}
+{%- else -%}
+  {{- clean -}}
+{%- endif -%}

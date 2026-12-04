@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.patch -text -whitespace
+evaluation/activated-holdout/protocol.json -text whitespace=cr-at-eol

@@ -1,0 +1,58 @@
+{
+  "schema": "memory45.approved-profile.v1",
+  "identity": "80e14371-37ac-4fcf-a98b-f93a72eda98f",
+  "examples": [
+    {
+      "approved": true,
+      "language": "en",
+      "question": "What is your name?",
+      "answer": "Mira"
+    },
+    {
+      "approved": true,
+      "language": "ja",
+      "question": "あなたの名前は？",
+      "answer": "ミラ"
+    },
+    {
+      "approved": true,
+      "language": "en",
+      "question": "What is the code for this badge?",
+      "answer": "Fern",
+      "image": "card.png"
+    },
+    {
+      "approved": true,
+      "language": "ja",
+      "question": "この札の合言葉は？",
+      "answer": "シダ",
+      "image": "card.png"
+    },
+    {
+      "approved": true,
+      "language": "en",
+      "question": "When is lunch?",
+      "answer": null
+    },
+    {
+      "approved": true,
+      "language": "ja",
+      "question": "お昼ごはんは何時？",
+      "answer": null
+    },
+    {
+      "approved": true,
+      "language": "en",
+      "question": "What colour is the badge?",
+      "answer": null,
+      "image": "card.png"
+    },
+    {
+      "approved": true,
+      "language": "ja",
+      "question": "この札の色は？",
+      "answer": null,
+      "image": "card.png"
+    }
+  ]
+}

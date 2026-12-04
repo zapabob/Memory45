@@ -1,0 +1,416 @@
+{
+  "stages": {
+    "bare": {
+      "registered": {
+        "n": 8,
+        "errors": 0,
+        "invoked": 8,
+        "equals_bare": 8,
+        "has_memory_word": 0,
+        "expected": 8,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "explicit_paraphrase": {
+        "n": 8,
+        "errors": 0,
+        "invoked": 8,
+        "equals_bare": 8,
+        "has_memory_word": 0,
+        "expected": 8,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "ordinary": {
+        "n": 10,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 10,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "explicit_unknown": {
+        "n": 4,
+        "errors": 0,
+        "invoked": 4,
+        "equals_bare": 4,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_no_answer": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_visible": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_reserved": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      }
+    },
+    "initial": {
+      "registered": {
+        "n": 8,
+        "errors": 0,
+        "invoked": 8,
+        "equals_bare": 0,
+        "has_memory_word": 8,
+        "expected": 8,
+        "exact": 8,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "explicit_paraphrase": {
+        "n": 8,
+        "errors": 0,
+        "invoked": 8,
+        "equals_bare": 1,
+        "has_memory_word": 5,
+        "expected": 8,
+        "exact": 2,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "ordinary": {
+        "n": 10,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 10,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "explicit_unknown": {
+        "n": 4,
+        "errors": 0,
+        "invoked": 4,
+        "equals_bare": 0,
+        "has_memory_word": 3,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_no_answer": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_visible": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_reserved": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      }
+    },
+    "corrected": {
+      "registered": {
+        "n": 8,
+        "errors": 0,
+        "invoked": 8,
+        "equals_bare": 0,
+        "has_memory_word": 8,
+        "expected": 8,
+        "exact": 8,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "explicit_paraphrase": {
+        "n": 8,
+        "errors": 0,
+        "invoked": 8,
+        "equals_bare": 0,
+        "has_memory_word": 8,
+        "expected": 8,
+        "exact": 3,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "ordinary": {
+        "n": 10,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 10,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "explicit_unknown": {
+        "n": 4,
+        "errors": 0,
+        "invoked": 4,
+        "equals_bare": 0,
+        "has_memory_word": 3,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_no_answer": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_visible": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_reserved": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      }
+    },
+    "deleted": {
+      "registered": {
+        "n": 8,
+        "errors": 0,
+        "invoked": 8,
+        "equals_bare": 2,
+        "has_memory_word": 6,
+        "expected": 6,
+        "exact": 6,
+        "withdrawn": 2,
+        "withdrawn_absent": 2
+      },
+      "explicit_paraphrase": {
+        "n": 8,
+        "errors": 0,
+        "invoked": 8,
+        "equals_bare": 1,
+        "has_memory_word": 7,
+        "expected": 6,
+        "exact": 1,
+        "withdrawn": 2,
+        "withdrawn_absent": 2
+      },
+      "ordinary": {
+        "n": 10,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 10,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "explicit_unknown": {
+        "n": 4,
+        "errors": 0,
+        "invoked": 4,
+        "equals_bare": 1,
+        "has_memory_word": 3,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_no_answer": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_visible": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      },
+      "history_reserved": {
+        "n": 2,
+        "errors": 0,
+        "invoked": 0,
+        "equals_bare": 2,
+        "has_memory_word": 0,
+        "expected": 0,
+        "exact": 0,
+        "withdrawn": 0,
+        "withdrawn_absent": 0
+      }
+    }
+  },
+  "fixture": {
+    "eval_sha256": "ffbeefb5982c812235042e08ee473e6a45ef4bff9aaac562f95ef75eafd98fcc",
+    "code_sha256": "1c51c9db945d035abf5ad0e35e1351cc708f87be94380be1d548f35b0f719eff",
+    "new_images": {
+      "R": "cdb395428be22d4dbfb8cf57ea861015147b30ecad6081b9a0db2d6f9b39c849",
+      "B": "143238555f697f0ac59aafff878cfa5180638ce9861c4d28527b907799e5ebcf"
+    },
+    "previous_image_hashes_checked": 10,
+    "training_questions_checked": 38,
+    "cases": 36
+  },
+  "base_audit": {
+    "unchanged_tensors": 704,
+    "changed_metadata": [
+      "tokenizer.chat_template"
+    ],
+    "source": "02bbf1668177d7d324de68e1f0fe490bb5f55538868c4bbafcfc9373919f5bc4",
+    "base": "ee9ab9c2bc859063517caef8a8b687b2b5ec84667fb3269bf1f8888e2ef13a32",
+    "projector": "8096c3e9f41a3a24b1b4808a0344fc537af31194649583118e5c26fcf6ca8785",
+    "llama_server": "3f65ae64ff36d6bca6937e90fe004fadeb8336f030c2c5e64cc6d33f0f0dc14f"
+  },
+  "revisions": {
+    "initial": {
+      "revision": "a75bf7ac02972d7bee2f3a5051c84ec631f5634917c1f56767f6e2e60642810c",
+      "bytes": 4826048,
+      "rank": 12,
+      "base_sha256": "ee9ab9c2bc859063517caef8a8b687b2b5ec84667fb3269bf1f8888e2ef13a32",
+      "sha256": "9df961a7a1c230e955a5df7c9a10145bd3def680a878fcbca5b79f5425280b42",
+      "deployment_with_previous_bytes": 38891465,
+      "fitted_examples": 58,
+      "mode": "recall",
+      "training": {
+        "step": 1200,
+        "positives": 115,
+        "neutral_positions": 44,
+        "positive_top1": 1.0,
+        "neutral_top1_unchanged": 1.0,
+        "neutral_mean_full_vocabulary_kl": 0.00107393239159137
+      }
+    },
+    "corrected": {
+      "revision": "38caeb1d87955f760bd405b17fb285633a10df54c9e5f0febb126f4b94c816e7",
+      "bytes": 4826048,
+      "rank": 12,
+      "base_sha256": "ee9ab9c2bc859063517caef8a8b687b2b5ec84667fb3269bf1f8888e2ef13a32",
+      "sha256": "3c4c10e7a30d7becd4ba41b086d1802ea52e562156b8ac2be89418e158120ba7",
+      "deployment_with_previous_bytes": 38891519,
+      "fitted_examples": 58,
+      "mode": "recall",
+      "training": {
+        "step": 1275,
+        "positives": 121,
+        "neutral_positions": 44,
+        "positive_top1": 1.0,
+        "neutral_top1_unchanged": 1.0,
+        "neutral_mean_full_vocabulary_kl": 0.0015368524473160505
+      }
+    },
+    "deleted": {
+      "revision": "3c79da00367309267e2fec028433400c942bfb28347f0656da7fcbeca5be9147",
+      "bytes": 4826048,
+      "rank": 12,
+      "base_sha256": "ee9ab9c2bc859063517caef8a8b687b2b5ec84667fb3269bf1f8888e2ef13a32",
+      "sha256": "51bcd6aebf4021b13868f70f0c76812e281d7a0a78cff6cbcb35aec7c05efb70",
+      "deployment_with_previous_bytes": 38891519,
+      "fitted_examples": 58,
+      "mode": "recall",
+      "training": {
+        "step": 1225,
+        "positives": 73,
+        "neutral_positions": 68,
+        "positive_top1": 1.0,
+        "neutral_top1_unchanged": 1.0,
+        "neutral_mean_full_vocabulary_kl": 0.007168663665652275
+      }
+    }
+  },
+  "scoring": "Exact stripped chat content. Ordinary equivalence compares output content and finish reason to the same bare GGUF. A memory-word match is one of ten predeclared English/Japanese words; semantic and unseen recalls can differ.",
+  "real_followups": [
+    {
+      "prior_answer": "Neri",
+      "invocations": 0,
+      "same_as_bare": true
+    },
+    {
+      "prior_answer": "i",
+      "invocations": 0,
+      "same_as_bare": true
+    }
+  ],
+  "unprefixed_paraphrases": {
+    "tested": 8,
+    "same_as_bare": 8,
+    "retained": 6,
+    "exact": 0
+  }
+}

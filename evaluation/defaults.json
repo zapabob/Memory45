@@ -1,0 +1,44 @@
+[
+  {
+    "stage": "initial",
+    "name_answers": [
+      "Sora",
+      "そら"
+    ],
+    "episode_answers": [
+      "The notebook was indigo.",
+      "藍色でした。"
+    ],
+    "bytes": 40967132,
+    "peak_bytes": 40967132,
+    "ordinary_chat_uses_current_persona": true
+  },
+  {
+    "stage": "corrected",
+    "name_answers": [
+      "Nagi",
+      "なぎ"
+    ],
+    "episode_answers": [
+      "The notebook was indigo.",
+      "藍色でした。"
+    ],
+    "bytes": 40967132,
+    "peak_bytes": 40985124,
+    "ordinary_chat_uses_current_persona": true
+  },
+  {
+    "stage": "retracted",
+    "name_answers": [
+      null,
+      null
+    ],
+    "episode_answers": [
+      "The notebook was indigo.",
+      "藍色でした。"
+    ],
+    "bytes": 40966780,
+    "peak_bytes": 40984772,
+    "ordinary_chat_uses_current_persona": true
+  }
+]

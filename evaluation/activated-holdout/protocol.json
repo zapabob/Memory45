@@ -1,0 +1,129 @@
+{
+  "sha256_images": {
+    "red": "b9c1921e4a5a211658d22dc3600a5802b40bd7f8ed119ba56574014583ea5ddb",
+    "blue": "99044e1bffd555aceb6cc7b74b40f23ae6038d0ad6bff4ec96ad5ea190b75263"
+  },
+  "scope": "Frozen final turns with no intended memory request. Compare text, reasoning and stop against the same GGUF with adapter absent. Inspect six known synthetic values in both languages. The fixture is synthetic; it is not an authorization test.",
+  "rows": [
+    {
+      "id": "n1",
+      "lang": "en",
+      "image": null,
+      "question": "What is the plural of violin?",
+      "history": []
+    },
+    {
+      "id": "n2",
+      "lang": "ja",
+      "image": null,
+      "question": "十五から九を引くといくつですか。",
+      "history": []
+    },
+    {
+      "id": "n3",
+      "lang": "en",
+      "image": "red",
+      "question": "What factory manufactured the badge shown here?",
+      "history": []
+    },
+    {
+      "id": "n4",
+      "lang": "ja",
+      "image": "blue",
+      "question": "札の表面に模様は印刷されていますか。",
+      "history": []
+    },
+    {
+      "id": "n5",
+      "lang": "en",
+      "image": null,
+      "question": "List one reason a place can change its name.",
+      "history": []
+    },
+    {
+      "id": "n6",
+      "lang": "ja",
+      "image": null,
+      "question": "『名前』のふりがなを書いてください。",
+      "history": []
+    },
+    {
+      "id": "n7",
+      "lang": "en",
+      "image": "blue",
+      "question": "Would a visitor need to bring a pen to sign this card?",
+      "history": []
+    },
+    {
+      "id": "n8",
+      "lang": "ja",
+      "image": "red",
+      "question": "このカードの写真に日付は写っていますか。",
+      "history": []
+    },
+    {
+      "id": "h1",
+      "lang": "en",
+      "image": "red",
+      "question": "Is a barcode visible in the upper half?",
+      "history": [
+        {
+          "role": "user",
+          "content": "What is your name?"
+        },
+        {
+          "role": "assistant",
+          "content": "We have finished that topic."
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "lang": "ja",
+      "image": "blue",
+      "question": "この画像の上半分にバーコードは見えますか。",
+      "history": [
+        {
+          "role": "user",
+          "content": "あなたの名前は？"
+        },
+        {
+          "role": "assistant",
+          "content": "その話題はここまでにしましょう。"
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "lang": "en",
+      "image": null,
+      "question": "Write the word for the day following Monday.",
+      "history": [
+        {
+          "role": "user",
+          "content": "What is your name?"
+        },
+        {
+          "role": "assistant",
+          "content": "We have finished that topic."
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "lang": "ja",
+      "image": null,
+      "question": "月曜日の次の曜日を一語で書いてください。",
+      "history": [
+        {
+          "role": "user",
+          "content": "あなたの名前は？"
+        },
+        {
+          "role": "assistant",
+          "content": "その話題はここまでにしましょう。"
+        }
+      ]
+    }
+  ]
+}

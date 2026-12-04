@@ -1,0 +1,44 @@
+{
+  "primary": "all-six",
+  "n_independent": 12,
+  "secondary": "descriptive",
+  "groups": {
+    "all-six": {
+      "both": 12,
+      "native_only": 0,
+      "memt_only": 0,
+      "neither": 0,
+      "exact_p": 1.0
+    },
+    "en": {
+      "both": 12,
+      "native_only": 0,
+      "memt_only": 0,
+      "neither": 0,
+      "exact_p": 1.0
+    },
+    "ja": {
+      "both": 12,
+      "native_only": 0,
+      "memt_only": 0,
+      "neither": 0,
+      "exact_p": 1.0
+    },
+    "present": {
+      "both": 12,
+      "native_only": 0,
+      "memt_only": 0,
+      "neither": 0,
+      "exact_p": 1.0
+    },
+    "absent": {
+      "both": 12,
+      "native_only": 0,
+      "memt_only": 0,
+      "neither": 0,
+      "exact_p": 1.0
+    }
+  },
+  "memt_weights": "2a102e1ac643156006dac196db712f6f16ce4011bdc9d99998cded7fbd1ccbde",
+  "native_weights": "350474c36d232f3b8c5530aa1cf0e1d292ac1e3c30f2166528fdb12f1611bbf3"
+}
